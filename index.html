@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CodeTracker - Track your coding progress across LeetCode, Codeforces, and GitHub">
+    <meta name="keywords" content="coding tracker, leetcode, codeforces, github, programming stats">
+    <meta name="author" content="CodeTracker">
+    <title>CodeTracker | Coding Progress Dashboard</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<nav class="nav-header">
+    <div class="container d-flex justify-content-between align-items-center">
+        <div class="nav-brand"><i class="fas fa-chart-line me-2"></i>Code<span class="text-accent-green">Tracker</span></div>
+        <div class="d-flex gap-2">
+            <button class="tab-btn active" onclick="switchTab('dsa')">DSA</button>
+            <button class="tab-btn" onclick="switchTab('dev')">DEV</button>
+        </div>
+    </div>
+</nav>
+
+<div class="container mb-5" id="configPanel">
+    <div class="glass-card">
+        <h6 class="text-secondary mb-3"><i class="fas fa-sliders-h me-2"></i>Configure Profiles</h6>
+        <div class="row g-3">
+            <div class="col-md-3">
+                <input type="text" id="lcInput" class="form-control input-pill" placeholder="LeetCode Username">
+            </div>
+            <div class="col-md-3">
+                <input type="text" id="cfInput" class="form-control input-pill" placeholder="Codeforces Handle">
+            </div>
+            <div class="col-md-3">
+                <input type="text" id="ghInput" class="form-control input-pill" placeholder="GitHub Username">
+            </div>
+            <div class="col-md-3">
+                <button onclick="fetchData()" id="loadBtn" class="btn btn-success w-100 fw-bold" style="padding: 10px;">
+                    <span id="loadBtnText"><i class="fas fa-sync-alt me-2"></i>Load Dashboard</span>
+                    <span id="loadBtnSpinner" class="spinner-border spinner-border-sm d-none" role="status"></span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container pb-5">
+
+    <div id="dsaSection">
+        <!-- Header Section -->
+        <div class="mb-4">
+            <h2 class="fw-bold mb-4">DSA Statistics</h2>
+            
+            <!-- Summary Cards Row -->
+            <div class="row g-3 mb-4">
+                <div class="col-md-3">
+                    <div class="glass-card d-flex justify-content-between align-items-center h-100">
+                        <div>
+                            <div class="stat-label text-accent-blue">TOTAL SOLVED</div>
+                            <div class="stat-value" id="totalSolved">0</div>
+                        </div>
+                        <div class="rounded-circle d-flex align-items-center justify-content-center" style="width: 50px; height: 50px; background: rgba(59, 130, 246, 0.1);">
+                            <i class="fas fa-code text-accent-blue"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="glass-card d-flex justify-content-between align-items-center h-100">
+                        <div>
+                            <div class="stat-label text-accent-yellow">TOTAL CONTESTS</div>
+                            <div class="stat-value" id="totalContests">0</div>
+                        </div>
+                        <div class="rounded-circle d-flex align-items-center justify-content-center" style="width: 50px; height: 50px; background: rgba(245, 158, 11, 0.1);">
+                            <i class="fas fa-trophy text-accent-yellow"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="glass-card d-flex align-items-center h-100">
+                        <img id="dsaAvatar" src="https://via.placeholder.com/80" class="profile-avatar me-3" style="width: 60px; height: 60px;">
+                        <div class="flex-grow-1">
+                            <h4 class="mb-1 fw-bold" id="dsaUser">User</h4>
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="badge bg-success bg-opacity-10 text-success">
+                                    <i class="fas fa-check-circle me-1"></i>CodeTracker Verified
+                                </span>
+                                <small class="text-secondary" id="lastUpdated">Updated just now</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Platform Cards and Problem Distribution -->
+        <div class="row g-4 mb-4">
+            <!-- Left Column - Platform Cards -->
+            <div class="col-lg-8">
+                <!-- LeetCode Card -->
+                <div class="glass-card mb-4">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="rounded-circle d-flex align-items-center justify-content-center" style="width: 50px; height: 50px; background: rgba(245, 158, 11, 0.1);">
+                                <i class="fas fa-code text-warning fa-lg"></i>
+                            </div>
+                            <div>
+                                <h5 class="mb-0 fw-bold">LeetCode</h5>
+                                <small class="text-secondary" id="lcUsername">Username</small>
+                            </div>
+                        </div>
+                        <i class="fas fa-check-circle text-accent-green fa-lg"></i>
+                    </div>
+                    <div class="row g-3 mt-3">
+                        <div class="col-3">
+                            <div class="text-secondary small mb-1">Rank</div>
+                            <div class="fw-bold" id="lcRank">-</div>
+                        </div>
+                        <div class="col-3">
+                            <div class="text-secondary small mb-1">Problems</div>
+                            <div class="fw-bold" id="lcCount">0</div>
+                        </div>
+                        <div class="col-3">
+                            <div class="text-secondary small mb-1">Contests</div>
+                            <div class="fw-bold" id="lcContests">0</div>
+                        </div>
+                        <div class="col-3">
+                            <div class="text-secondary small mb-1">Badges</div>
+                            <div class="fw-bold" id="lcBadges">0</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Codeforces Card -->
+                <div class="glass-card mb-4">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="rounded-circle d-flex align-items-center justify-content-center" style="width: 50px; height: 50px; background: rgba(239, 68, 68, 0.1);">
+                                <img src="https://codeforces.org/s/0/favicon-32x32.png" alt="Codeforces" style="width: 32px; height: 32px;">
+                            </div>
+                            <div>
+                                <h5 class="mb-0 fw-bold">Codeforces</h5>
+                                <small class="text-secondary" id="cfUsername">Handle</small>
+                            </div>
+                        </div>
+                        <i class="fas fa-check-circle text-accent-green fa-lg"></i>
+                    </div>
+                    <div class="row g-3 mt-3">
+                        <div class="col-3">
+                            <div class="text-secondary small mb-1">Rank</div>
+                            <div class="fw-bold" id="cfRank">Unrated</div>
+                        </div>
+                        <div class="col-3">
+                            <div class="text-secondary small mb-1">Problems</div>
+                            <div class="fw-bold" id="cfProblems">0</div>
+                        </div>
+                        <div class="col-3">
+                            <div class="text-secondary small mb-1">Contests</div>
+                            <div class="fw-bold" id="cfContests">0</div>
+                        </div>
+                        <div class="col-3">
+                            <div class="text-secondary small mb-1">Max Rating</div>
+                            <div class="fw-bold" id="maxRating">0</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contest Performance -->
+                <div class="glass-card">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div>
+                            <h6 class="stat-label mb-1">Contest Performance</h6>
+                            <small class="text-secondary">Track your competitive programming journey</small>
+                        </div>
+                    </div>
+                    <div style="height: 250px;">
+                        <canvas id="contestChart"></canvas>
+                    </div>
+                    <div class="mt-2">
+                        <small class="text-secondary">Rating progression from Codeforces contests</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column - Problem Distribution -->
+            <div class="col-lg-4">
+                <div class="glass-card h-100">
+                    <h6 class="stat-label mb-2">Problem Distribution</h6>
+                    <small class="text-secondary d-block mb-3">LeetCode difficulty breakdown</small>
+                    <div class="chart-container" style="height: 220px; position: relative;">
+                        <canvas id="donutChart"></canvas>
+                    </div>
+                    <div class="mt-4 text-center">
+                        <span class="badge bg-success bg-opacity-10 text-success me-2 mb-2">Easy</span>
+                        <span class="badge bg-warning bg-opacity-10 text-warning me-2 mb-2">Medium</span>
+                        <span class="badge bg-danger bg-opacity-10 text-danger mb-2">Hard</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="devSection" class="hidden">
+        <div class="row mb-4">
+             <div class="col-12">
+                <div class="glass-card p-4 d-flex align-items-center">
+                    <img id="ghAvatar" src="https://via.placeholder.com/80" class="rounded-circle border me-4" style="width: 60px;">
+                    <div>
+                        <h3 class="fw-bold mb-0" id="ghUsername">GitHub Profile</h3>
+                        <p class="text-secondary mb-0" id="ghBio">No bio available</p>
+                    </div>
+                </div>
+             </div>
+        </div>
+
+        <h6 class="stat-label mb-3">Overview</h6>
+        <div class="row g-3 text-center">
+            <div class="col-md-3 col-6">
+                <div class="glass-card py-4">
+                    <div class="text-accent-blue fs-4 mb-2"><i class="fas fa-book"></i></div>
+                    <h3 class="fw-bold" id="ghRepos">0</h3>
+                    <div class="small text-secondary">Repositories</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="glass-card py-4">
+                    <div class="text-accent-green fs-4 mb-2"><i class="fas fa-users"></i></div>
+                    <h3 class="fw-bold" id="ghFollowers">0</h3>
+                    <div class="small text-secondary">Followers</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="glass-card py-4">
+                    <div class="text-purple-400 fs-4 mb-2" style="color: #c084fc"><i class="fas fa-code-merge"></i></div>
+                    <h3 class="fw-bold" id="ghContributions">0</h3>
+                    <div class="small text-secondary">Contributions</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="glass-card py-4">
+                    <div class="text-warning fs-4 mb-2"><i class="fas fa-star"></i></div>
+                    <h3 class="fw-bold" id="ghStars">0</h3>
+                    <div class="small text-secondary">Stars Earned</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="glass-card">
+                    <h6 class="stat-label mb-3">Scan Status</h6>
+                    <div class="d-flex justify-content-between align-items-center p-3" style="background: rgba(0,0,0,0.2); border-radius: 8px;">
+                        <div>
+                            <span class="text-accent-green fw-bold">Scan Completed</span>
+                            <div class="small text-secondary mt-1">Profile successfully aggregated.</div>
+                        </div>
+                        <div class="text-end">
+                            <div class="fw-bold text-white" id="scanTime">--:--</div>
+                            <div class="small text-secondary" id="scanDate">--/--/----</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
+

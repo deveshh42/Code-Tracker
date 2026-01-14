@@ -1,0 +1,138 @@
+/* --- CODETRACKER THEME CONFIG --- */
+:root {
+    --bg-main: #0b1120; /* Deepest background */
+    --bg-card: #151e32; /* Slightly lighter card */
+    --bg-input: #0f172a;
+    --accent-green: #10b981; /* For "Easy" & Solved */
+    --accent-yellow: #f59e0b; /* For "Medium" */
+    --accent-red: #ef4444; /* For "Hard" */
+    --accent-blue: #3b82f6; /* For Dev/Github */
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --border-color: #334155;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+}
+
+/* --- UTILITIES --- */
+.text-accent-green { color: var(--accent-green); }
+.text-accent-yellow { color: var(--accent-yellow); }
+.text-accent-blue { color: var(--accent-blue); }
+.glass-card {
+    background-color: var(--bg-card);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.glass-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px -2px rgba(0, 0, 0, 0.6);
+}
+
+/* --- NAVBAR & TABS --- */
+.nav-header {
+    border-bottom: 1px solid var(--border-color);
+    padding: 15px 0;
+    margin-bottom: 30px;
+    background: rgba(11, 17, 32, 0.95);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+.nav-brand { font-weight: 800; letter-spacing: -1px; font-size: 1.5rem; }
+
+.tab-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    font-weight: 600;
+    padding: 8px 20px;
+    border-radius: 20px;
+    transition: all 0.3s;
+    cursor: pointer;
+}
+.tab-btn:hover {
+    background-color: rgba(255,255,255,0.05);
+    color: var(--text-primary);
+}
+.tab-btn.active {
+    background-color: rgba(59, 130, 246, 0.2);
+    color: var(--accent-blue);
+}
+
+/* --- INPUT SECTION --- */
+.input-pill {
+    background-color: var(--bg-input);
+    border: 1px solid var(--border-color);
+    color: white;
+    border-radius: 8px;
+    padding: 10px 15px;
+}
+.input-pill:focus {
+    background-color: var(--bg-input);
+    border-color: var(--accent-blue);
+    color: white;
+    box-shadow: none;
+}
+.input-pill:hover {
+    border-color: rgba(59, 130, 246, 0.5);
+}
+
+/* --- DASHBOARD STATS --- */
+.stat-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-secondary); }
+.stat-value { font-size: 2rem; font-weight: 700; line-height: 1.2; }
+
+/* Circular Avatars */
+.profile-avatar {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    border: 2px solid var(--accent-green);
+    padding: 2px;
+}
+
+/* Charts */
+.chart-container { position: relative; height: 200px; width: 100%; }
+
+/* Platform card icons */
+.platform-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Badge styling */
+.badge {
+    padding: 4px 8px;
+    font-weight: 500;
+}
+
+/* Hide/Show logic */
+.hidden { display: none !important; }
+
+/* Button improvements */
+.btn-success {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    border: none;
+    transition: all 0.3s;
+}
+.btn-success:hover {
+    background: linear-gradient(135deg, #059669 0%, #047857 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(16, 185, 129, 0.3);
+}
+.btn-success:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
